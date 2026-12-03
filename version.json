@@ -1,0 +1,12 @@
+{
+  "version": "5.9",
+  "code": 59,
+  "apk": "PMGKarts.apk",
+  "server": "https://karts.levichi.com",
+  "notes": "El servidor se actualiza solo · dominio karts.levichi.com · by Levichi · info@levichi.com",
+  "web": {
+    "version": "11.3",
+    "file": "pmg_karts_web.py",
+    "notes": "Demo para enseñar la app: en Ajustes (y en Resistencia, «Demo 25 h») se repite la carrera real de las 25 h de Gran Canaria como si fuera en directo, con pausa, x1/x10/x60/x300 y barra para saltar a cualquier momento. El servidor guarda una copia de esa carrera para que no se borre."
+  }
+}
