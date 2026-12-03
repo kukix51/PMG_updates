@@ -1,0 +1,12 @@
+{
+  "version": "5.9",
+  "code": 59,
+  "apk": "PMGKarts.apk",
+  "server": "https://karts.levichi.com",
+  "notes": "El servidor se actualiza solo · dominio karts.levichi.com · by Levichi · info@levichi.com",
+  "web": {
+    "version": "5.9",
+    "file": "pmg_karts_web.py",
+    "notes": "El servidor se actualiza solo · dominio karts.levichi.com · by Levichi · info@levichi.com"
+  }
+}
