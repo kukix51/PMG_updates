@@ -1,0 +1,12 @@
+{
+  "version": "11.6",
+  "code": 116,
+  "apk": "PMGKarts.apk",
+  "server": "https://karts.levichi.com",
+  "notes": "11.6: la app usa el servidor karts.levichi.com (con la dirección antigua de reserva mientras dura el cambio de VPS). Las licencias activadas siguen valiendo · by Levichi · info@levichi.com",
+  "web": {
+    "version": "11.6",
+    "file": "pmg_karts_web.py",
+    "notes": "11.6: preparada para el cambio de VPS (app y web con la misma versión)."
+  }
+}
