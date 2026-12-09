@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0706">
+<title>Servidor VPS · Levichi</title>
+<style>
+:root{--fondo:#0b0706;--txt:#f6eee8;--sub:#b9a89c;--oro:#ffb43c;--naranja:#ff7a2f;--rojo:#e0373f;--verde:#3ccf7a;--cristal:rgba(255,255,255,.06);--borde:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--fondo);color:var(--txt);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
+body{padding:max(16px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:-1;filter:blur(70px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;animation:flota 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:5%;top:0;background:#ff7a2f55}
+.aurora i:nth-child(2){width:45vw;height:45vw;right:0;top:25%;background:#e0373f44;animation-delay:-6s}
+.aurora i:nth-child(3){width:50vw;height:50vw;left:25%;bottom:0;background:#ffb43c33;animation-delay:-12s}
+@keyframes flota{to{transform:translate(6vw,-5vh) scale(1.15)}}
+.cab{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto 18px}
+.hex{width:42px;height:42px;flex:none}
+.cab h1{font-size:19px;letter-spacing:.12em;font-weight:800;background:linear-gradient(90deg,var(--oro),var(--naranja),var(--rojo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cab small{display:block;color:var(--sub);font-size:12.5px;letter-spacing:.02em;font-weight:500}
+.cab .vol{margin-left:auto;color:var(--sub);text-decoration:none;font-size:13px;border:1px solid var(--borde);padding:7px 11px;border-radius:999px;background:var(--cristal)}
+main{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.vps{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--cristal);border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--sub);backdrop-filter:blur(12px)}
+.chip b{color:var(--txt);font-weight:600}
+.app{position:relative;background:var(--cristal);border:1px solid var(--borde);border-radius:18px;padding:15px;backdrop-filter:blur(14px);overflow:hidden}
+.app::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:rgb(var(--c))}
+.fila{display:flex;align-items:center;gap:10px}
+.punto{width:11px;height:11px;border-radius:50%;flex:none;background:#666}
+.on .punto{background:var(--verde);box-shadow:0 0 12px var(--verde)}
+.off .punto{background:var(--rojo);box-shadow:0 0 12px var(--rojo)}
+.busy .punto{background:var(--oro);box-shadow:0 0 12px var(--oro);animation:lat 1s infinite}
+@keyframes lat{50%{opacity:.3}}
+.nom{font-weight:700;font-size:16px}
+.est{margin-left:auto;font-size:13px;color:var(--sub);text-align:right}
+.det{color:var(--sub);font-size:12.5px;margin:6px 0 12px 21px}
+.bots{display:flex;flex-wrap:wrap;gap:8px}
+button,.abrir{border:1px solid var(--borde);background:rgba(255,255,255,.08);color:var(--txt);border-radius:12px;padding:10px 14px;font:600 14px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:42px}
+button:disabled{opacity:.4;cursor:default}
+.ini{background:linear-gradient(135deg,#2fae63,#3ccf7a);border:0;color:#04140a}
+.par{background:linear-gradient(135deg,#b92830,#e0373f);border:0}
+.rei{background:linear-gradient(135deg,#ff7a2f,#ffb43c);border:0;color:#1d0d02}
+.abrir{margin-left:auto}
+.mant{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
+.sw{width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.2s}
+.mant.si .sw{background:var(--verde)}.mant.si .sw::after{left:20px}
+.reg{background:var(--cristal);border:1px solid var(--borde);border-radius:18px;padding:14px;backdrop-filter:blur(14px)}
+.reg h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.reg pre{font:12px/1.55 ui-monospace,Consolas,monospace;color:#d9cbc1;white-space:pre-wrap;max-height:240px;overflow:auto}
+.aviso{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#1b1210ee;border:1px solid var(--borde);padding:11px 16px;border-radius:14px;font-size:14px;transition:.3s;max-width:92vw;z-index:9;opacity:0}
+.aviso.ver{transform:translate(-50%,0);opacity:1}
+.err{color:#ff8a8f;text-align:center;padding:30px}
+footer{text-align:center;color:#7d6c62;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="cab">
+  <svg class="hex" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb43c"/><stop offset=".55" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e0373f"/></linearGradient></defs><path d="M50 4 90 27v46L50 96 10 73V27Z" fill="none" stroke="url(#g)" stroke-width="7"/><rect x="31" y="34" width="38" height="12" rx="3" fill="url(#g)"/><rect x="31" y="54" width="38" height="12" rx="3" fill="url(#g)" opacity=".75"/><circle cx="38" cy="40" r="2.6" fill="#0b0706"/><circle cx="38" cy="60" r="2.6" fill="#0b0706"/></svg>
+  <div><h1>LEVICHI</h1><small>Servidor VPS · apps</small></div>
+  <a class="vol" href="https://levichi.com">← Panel</a>
+</div>
+<main id="m"><div class="err">Cargando…</div></main>
+<footer id="pie"></footer>
+<div class="aviso" id="aviso"></div>
+<script>
+const $=s=>document.querySelector(s);
+let datos=null,trabajando={};
+function aviso(t){const a=$("#aviso");a.textContent=t;a.classList.add("ver");clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove("ver"),3500)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function post(url,cuerpo){
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","X-Levichi":"1"},body:JSON.stringify(cuerpo),credentials:"same-origin"});
+  if(r.redirected||r.status===401||r.status===302){location.reload();return {ok:false}}
+  return r.json().catch(()=>({ok:false,error:"Respuesta no válida"}));
+}
+async function cargar(){
+  try{
+    const r=await fetch("/api/estado",{cache:"no-store",credentials:"same-origin"});
+    if(r.redirected||!r.headers.get("content-type")?.includes("json")){location.reload();return}
+    datos=await r.json();pintar();
+  }catch(e){$("#m").innerHTML='<div class="err">No responde el Vigía del VPS.<br><small>Puede que el VPS se esté reiniciando.</small></div>'}
+}
+function pintar(){
+  const v=datos.vps||{},apps=datos.apps||[];
+  let h='<div class="vps">';
+  h+=`<span class="chip">Equipo <b>${esc(v.equipo||"VPS")}</b></span>`;
+  if(v.ram_pct!=null)h+=`<span class="chip">RAM <b>${v.ram_pct}%</b> de ${v.ram_total_gb} GB</span>`;
+  if(v.encendido_h!=null)h+=`<span class="chip">Encendido <b>${v.encendido_h>=48?Math.round(v.encendido_h/24)+" días":v.encendido_h+" h"}</b></span>`;
+  h+=`<span class="chip">En marcha <b>${apps.filter(a=>a.activa).length}/${apps.length}</b></span></div>`;
+  for(const a of apps){
+    const ocup=a.ocupada||trabajando[a.id];
+    const cls=ocup?"busy":a.activa?"on":"off";
+    const est=ocup?"trabajando…":a.activa?"en marcha":(a.parada_manual?"parada por ti":"parada");
+    const det=[`puerto ${a.puerto}`];
+    if(a.pids?.length)det.push("PID "+a.pids.join(", "));
+    if(a.ram_mb!=null)det.push(a.ram_mb+" MB");
+    h+=`<section class="app ${cls}" style="--c:${esc(a.color)}">
+      <div class="fila"><span class="punto"></span><span class="nom">${esc(a.nombre)}</span><span class="est">${est}</span></div>
+      <div class="det">${det.join(" · ")}</div>
+      <div class="bots">
+        <button class="ini" data-a="iniciar" data-id="${esc(a.id)}" ${a.activa||ocup?"disabled":""}>▶ Iniciar</button>
+        <button class="par" data-a="parar" data-id="${esc(a.id)}" ${!a.activa||ocup?"disabled":""}>■ Parar</button>
+        <button class="rei" data-a="reiniciar" data-id="${esc(a.id)}" ${ocup?"disabled":""}>↻ Reiniciar</button>
+        ${a.url?`<a class="abrir" href="${esc(a.url)}">Abrir →</a>`:""}
+      </div>
+      <div class="mant ${a.mantener?"si":""}" data-m="${esc(a.id)}"><span class="sw"></span>Mantener siempre encendida (si se cierra, la vuelvo a abrir)</div>
+    </section>`;
+  }
+  h+=`<div class="reg"><h2>Registro</h2><pre>${esc((datos.eventos||[]).join("\n"))||"Sin novedades"}</pre></div>`;
+  $("#m").innerHTML=h;
+  $("#pie").textContent="Vigía Levichi v"+(v.version||"");
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");
+  if(b){
+    const id=b.dataset.id,acc=b.dataset.a,nom=(datos.apps.find(x=>x.id===id)||{}).nombre||id;
+    if(acc!=="iniciar"&&!confirm(`¿${acc==="parar"?"Parar":"Reiniciar"} ${nom}?`))return;
+    trabajando[id]=1;pintar();
+    const r=await post("/api/accion",{app:id,accion:acc});
+    delete trabajando[id];
+    aviso(r.ok?r.mensaje:(r.error||r.mensaje||"No se pudo"));
+    cargar();return;
+  }
+  const m=e.target.closest("[data-m]");
+  if(m){
+    const id=m.dataset.m,a=datos.apps.find(x=>x.id===id);if(!a)return;
+    a.mantener=!a.mantener;pintar();
+    const r=await post("/api/mantener",{app:id,valor:a.mantener});
+    if(!r.ok)aviso(r.error||"No se pudo guardar");
+    cargar();
+  }
+});
+cargar();setInterval(()=>{if(!document.hidden)cargar()},5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)cargar()});
+</script>
+</body>
+</html>
