@@ -1,0 +1,8 @@
+Servidor Levichi (Linux, VPS de Clouding): PMG Karts + IPTV Levichi web + Vigía.
+Se publica copiando esta carpeta al repo público kukix51/PMG_updates (servidor-linux/); no lleva claves.
+
+Mudanza desde el VPS de Windows (PowerShell como administrador):
+  $ip='IP-DEL-SERVIDOR'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm https://raw.githubusercontent.com/kukix51/PMG_updates/main/servidor-linux/exportar.ps1)
+Instalar o reinstalar en el servidor Linux (como root):
+  curl -fsSL https://raw.githubusercontent.com/kukix51/PMG_updates/main/servidor-linux/instalar.sh | bash
+Servicios: levichi-karts (8790), levichi-iptv (8090), levichi-vigia (8799), cloudflared.
